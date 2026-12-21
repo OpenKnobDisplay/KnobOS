@@ -32,7 +32,7 @@ dependencies:
       git: https://github.com/timo-g/KnobCore.git
       path: components/esp-extconn
       type: git
-    version: f3e63cb706c2549f491d0197b3b5db3defeb3a3f
+    version: 3c8bc2c3544187c0ae5da0ba72801730cb5c0c33
   espressif/esp_board_manager:
     component_hash: 4647f2848678afa1dcecfe9eda3375862bc543e5649f2e8d267a92549243e842
     dependencies:
@@ -415,7 +415,7 @@ dependencies:
       type: service
     version: 9.6.0
   timo-g/knobcore:
-    component_hash: f4c4760edfa8ff7ace01db64376b904be974664c66f25851f3799ed4d1c1e500
+    component_hash: dd94a8f617f14265ece279dcfec718e48724b9abcea3e34af38f76379e1969d1
     dependencies:
     - name: idf
       version: '>=6.1'
@@ -426,7 +426,7 @@ dependencies:
       git: https://github.com/timo-g/KnobCore.git
       path: knobcore
       type: git
-    version: f3e63cb706c2549f491d0197b3b5db3defeb3a3f
+    version: 3c8bc2c3544187c0ae5da0ba72801730cb5c0c33
   timo-g/soknob_app:
     component_hash: d1dec9ebdc609c4ac47d56e2841f92148580ac404442eab2e783ca675d012f55
     dependencies: []
@@ -434,7 +434,7 @@ dependencies:
       git: https://github.com/timo-g/SoKnob.git
       path: firmware/components/soknob_app
       type: git
-    version: 5742d1db1e0cfd38dfe37d11e5437c89f64f93b8
+    version: 0e0b2493e45814fa55cb21de76981044d1a0e688
   timo-g/soknob_sonos:
     component_hash: 3882a2f08e2e8dad8a826264475a0f999df0a43fd711ad75f22739bcb87f15d2
     dependencies: []
@@ -442,17 +442,17 @@ dependencies:
       git: https://github.com/timo-g/SoKnob.git
       path: firmware/components/soknob_sonos
       type: git
-    version: 5742d1db1e0cfd38dfe37d11e5437c89f64f93b8
+    version: 0e0b2493e45814fa55cb21de76981044d1a0e688
   timo-g/soknob_ui:
-    component_hash: 40b438de3efd0fe49b0a0142c2d6230b7860022993049f1b99e163b77f6342fe
+    component_hash: ff3358f7d18ef4bb374b45fc17e932404853eaffd79d98aeb5a5a60db683d4e9
     dependencies: []
     source:
       git: https://github.com/timo-g/SoKnob.git
       path: firmware/components/soknob_ui
       type: git
-    version: 5742d1db1e0cfd38dfe37d11e5437c89f64f93b8
+    version: 0e0b2493e45814fa55cb21de76981044d1a0e688
   timo-g/waveshare_esp32p4_knob:
-    component_hash: 95f2e239f947e848e8db501fa3e7f234c2691b5845f189083e8ebe5ee1423a2b
+    component_hash: f27c46ba8417d438e219b82a9d1f32d77a42116731a1fa237b7870f7f4fb0b08
     dependencies:
     - name: idf
       version: '>=6.1'
@@ -486,7 +486,7 @@ dependencies:
       git: https://github.com/timo-g/KnobCore.git
       path: boards/waveshare_esp32p4_knob
       type: git
-    version: f3e63cb706c2549f491d0197b3b5db3defeb3a3f
+    version: 3c8bc2c3544187c0ae5da0ba72801730cb5c0c33
   waveshare/esp_lcd_touch_cst9217:
     component_hash: f755f8e3ae61df23413256a6a447e367a4b844538229c183ff0e89dbbdc15319
     dependencies:
