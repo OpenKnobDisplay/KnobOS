@@ -428,13 +428,13 @@ dependencies:
       type: git
     version: 3c8bc2c3544187c0ae5da0ba72801730cb5c0c33
   timo-g/soknob_app:
-    component_hash: d1dec9ebdc609c4ac47d56e2841f92148580ac404442eab2e783ca675d012f55
+    component_hash: 910e635a885f40f18a443c367d04470f75b81156c88afbfb568ec449807b5115
     dependencies: []
     source:
       git: https://github.com/timo-g/SoKnob.git
       path: firmware/components/soknob_app
       type: git
-    version: 0e0b2493e45814fa55cb21de76981044d1a0e688
+    version: 982a3156494b2842cb2ac1d0a53e278db7fefb6a
   timo-g/soknob_sonos:
     component_hash: 3882a2f08e2e8dad8a826264475a0f999df0a43fd711ad75f22739bcb87f15d2
     dependencies: []
@@ -442,7 +442,7 @@ dependencies:
       git: https://github.com/timo-g/SoKnob.git
       path: firmware/components/soknob_sonos
       type: git
-    version: 0e0b2493e45814fa55cb21de76981044d1a0e688
+    version: 982a3156494b2842cb2ac1d0a53e278db7fefb6a
   timo-g/soknob_ui:
     component_hash: ff3358f7d18ef4bb374b45fc17e932404853eaffd79d98aeb5a5a60db683d4e9
     dependencies: []
@@ -450,7 +450,7 @@ dependencies:
       git: https://github.com/timo-g/SoKnob.git
       path: firmware/components/soknob_ui
       type: git
-    version: 0e0b2493e45814fa55cb21de76981044d1a0e688
+    version: 982a3156494b2842cb2ac1d0a53e278db7fefb6a
   timo-g/waveshare_esp32p4_knob:
     component_hash: f27c46ba8417d438e219b82a9d1f32d77a42116731a1fa237b7870f7f4fb0b08
     dependencies:
@@ -519,6 +519,6 @@ direct_dependencies:
 - timo-g/soknob_sonos
 - timo-g/soknob_ui
 - timo-g/waveshare_esp32p4_knob
-manifest_hash: 10ed7f09d102cf4e514519fea270d7d025395e4192a59427dde3bfe3f2a493c9
+manifest_hash: 3a6d5889077c4b4a31420bf449a95ec0af7665a035967ae0f487422f9f5f8470
 target: esp32p4
 version: 3.0.0
