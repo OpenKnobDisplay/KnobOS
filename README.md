@@ -3,7 +3,8 @@
 Freie Firmware für den **Waveshare ESP32-P4-Knob-Touch-AMOLED-1.75** (rundes 466×466-AMOLED, Drehring,
 Touch, Akku) mit **mehreren Apps** – bedient wie eine Smartwatch:
 
-- **Gehäusetaste** öffnet die App-Auswahl, der Drehring blättert, Tippen öffnet die App.
+- **Gehäusetaste** öffnet die App-Auswahl: alle Apps gleichmäßig im Kreis, der Drehring oder der Finger
+  am Rand wählt, Tippen auf ein Symbol öffnet es.
 - **Einstellungen** sind eine eigene App (Display, Standby, WLAN, Updates, Sprache und die Einstellungen
   jeder App).
 - **Standby** zeigt die Uhr; die erste Berührung weckt.
@@ -27,7 +28,7 @@ Kopien).
 
 | Wo | Gehäusetaste kurz | Ring | Tippen | Wischen nach rechts |
 |---|---|---|---|---|
-| App-Auswahl | Uhr (Standby) | blättert | öffnet die App in der Mitte, eine Nachbar-App wählt sie | – |
+| App-Auswahl | Uhr (Standby) | wählt reihum | auf ein Symbol: öffnet es; in die Mitte: öffnet die gewählte App | – |
 | in einer App | zurück zur App-Auswahl | wie in der App | wie in der App | wie in der App |
 | Einstellungen | zurück zur App-Auswahl | blättert | Eintrag bearbeiten, App-Seite öffnen | zurück zur Übersicht |
 | Uhr / Display aus | App-Auswahl | – | weckt | – |
