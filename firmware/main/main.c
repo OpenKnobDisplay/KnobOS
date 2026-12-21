@@ -34,6 +34,7 @@ void app_main(void)
     sk_ota_set_user_agent(sk_http_user_agent());
     static const ui_module_t *apps[1];
     apps[0] = sok_module();
+    ui_apps_set_splash("Knob", "OS"); /* Startbild mit Wortmarke (nur „OS“ kräftig) */
     const knob_app_t app = {
         .product = "KnobOS",
         .hostname = "knobos",               /* knobos-<MAC> im Router */

@@ -47,6 +47,7 @@ int main(int argc, char **argv)
     int n = 0;
     apps[n++] = sok_module();
     for (int i = 0; i < s_extra; i++) apps[n++] = &DUMMY[i];
+    ui_apps_set_splash("Knob", "OS"); /* Startbild mit Wortmarke */
     app.module = ui_apps_module(apps, n);
     return knob_sim_run(argc, argv, &app);
 }
