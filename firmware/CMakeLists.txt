@@ -33,21 +33,12 @@ endif()
 if(DEFINED ENV{SOKNOB_PATH})
   set(_sok "$ENV{SOKNOB_PATH}/firmware/components")
   list(APPEND EXTRA_COMPONENT_DIRS "${_sok}/soknob_ui" "${_sok}/soknob_sonos" "${_sok}/soknob_app")
-  # Gepatchter PPA-Treiber (Hänger beim Drehen des Bildes, siehe dort README.md). Ersetzt den von ESP-IDF;
-  # über den Komponenten-Manager geht das nicht. TODO: ins Board von KnobCore verlegen.
-  list(APPEND EXTRA_COMPONENT_DIRS "${_sok}/esp_driver_ppa")
   set(ENV{KNOBOS_SOKNOB_GIT} 0)
   message(STATUS "SoKnob lokal: $ENV{SOKNOB_PATH}")
-  set(SOKNOB_LANG "$ENV{SOKNOB_PATH}/firmware/lang")
 else()
   set(ENV{KNOBOS_SOKNOB_GIT} 1)
-  # TODO: Die Sprachdateien von SoKnob liegen in firmware/lang, außerhalb der Komponenten; der
-  # Komponenten-Manager lädt sie nicht mit. Bis sie in soknob_ui wandern, bleiben SoKnob-Texte deutsch.
-  set(SOKNOB_LANG "")
 endif()
-
-# Übersetzungen der Apps; KnobCore bringt seine eigenen mit
-set(KNOB_APP_LANG_DIR "${SOKNOB_LANG}")
+# Übersetzungen: KnobCore sammelt die Ordner lang/ aller Komponenten von selbst ein (z. B. soknob_ui/lang)
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(knobos)
