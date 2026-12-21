@@ -1,0 +1,31 @@
+# Abhängigkeiten aus der ESP-Komponenten-Registry und von GitHub. idf.py lädt sie nach managed_components/
+# und hält die genauen Stände in dependencies.lock fest. Neuen Stand holen: idf.py update-dependencies.
+dependencies:
+  idf: ">=6.1"
+  lvgl/lvgl:
+    version: "9.6.*"
+    public: true
+  # KnobCore: Board (Display, Touch, Drehring, WLAN, Update …) samt Kern und App-Auswahl (ui_apps.h)
+  timo-g/waveshare_esp32p4_knob:
+    git: https://github.com/timo-g/KnobCore.git
+    path: boards/waveshare_esp32p4_knob
+    version: main
+  # App SoKnob (nur von GitHub, wenn SOKNOB_PATH nicht gesetzt ist; siehe CMakeLists.txt)
+  timo-g/soknob_app:
+    git: https://github.com/timo-g/SoKnob.git
+    path: firmware/components/soknob_app
+    version: main
+    rules:
+      - if: "$KNOBOS_SOKNOB_GIT == 1"
+  timo-g/soknob_ui:
+    git: https://github.com/timo-g/SoKnob.git
+    path: firmware/components/soknob_ui
+    version: main
+    rules:
+      - if: "$KNOBOS_SOKNOB_GIT == 1"
+  timo-g/soknob_sonos:
+    git: https://github.com/timo-g/SoKnob.git
+    path: firmware/components/soknob_sonos
+    version: main
+    rules:
+      - if: "$KNOBOS_SOKNOB_GIT == 1"
