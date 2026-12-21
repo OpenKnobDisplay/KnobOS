@@ -18,3 +18,4 @@ All notable changes to KnobOS are listed here. The format follows
 ### Fixed
 - Builds from GitHub now include the English SoKnob texts and the fix for the freeze with a rotated screen.
 - Side-button menu: KnobOS icon instead of initials, hint line no longer cut off.
+- Turning the ring brightens a dimmed display in the app picker and Settings too.
