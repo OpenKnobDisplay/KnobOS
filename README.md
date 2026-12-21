@@ -36,6 +36,32 @@ Kopien).
 Gehäusetaste halten öffnet überall das Menü Ausschalten/Neu starten. Langes Halten auf dem Display
 schickt in den Standby.
 
+## Apps wählen
+
+Welche Apps in die Firmware kommen, steht in `firmware/apps.txt`, eine je Zeile, in der Reihenfolge des
+Rings:
+
+```text
+soknob
+homeknob
+```
+
+Nicht gewählte Apps werden weder geladen noch gebaut, kosten also weder Flash noch RAM. Ohne die Datei zu
+ändern: `KNOBOS_APPS=soknob idf.py -C firmware build` (Umgebungsvariable) oder
+`-DKNOBOS_APPS="soknob;homeknob"` beim Konfigurieren. Unbekannte Namen brechen den Bau mit einer Liste der
+bekannten Apps ab.
+
+Bekannte Apps stehen im Katalog `firmware/cmake/apps.cmake`, dazu ihre Komponenten in
+`firmware/main/idf_component.yml`. Eine App bringt dafür mit:
+
+- auf dem Gerät eine Funktion `const knob_app_t *f(void)` (Name, Modul, Start, WLAN-Haken; bei SoKnob
+  `sok_knob_app()` aus `sok_start.h`),
+- im Simulator eine CMake-Datei, ihr Modul und optional `void hooks(knob_sim_app_t *)` (Optionen, Start),
+- ihre Übersetzungen im Ordner `lang/` einer Komponente (KnobCore findet sie von selbst).
+
+Beim Konfigurieren entsteht daraus eine Tabelle (`knobos_apps.c` bzw. `knobos_sim_apps.c` im
+Build-Ordner); `main.c` sammelt die Apps daraus ein und verteilt Start und Haken an alle.
+
 ## Bauen
 
 ```bash
@@ -49,16 +75,17 @@ cmake -S firmware/sim -B firmware/sim/build -G Ninja && cmake --build firmware/s
 firmware/sim/build/knobos_sim            # Optionen von SoKnob: --demo, --room, --write …
 ```
 
-KnobCore und SoKnob kommen beim Bauen von GitHub. Wer an ihnen selbst arbeitet, setzt die
-Umgebungsvariablen `KNOBCORE_PATH` und `SOKNOB_PATH` auf die Arbeitskopien; dann wird nichts geladen.
+KnobCore und die Apps kommen beim Bauen von GitHub. Wer an ihnen selbst arbeitet, setzt die
+Umgebungsvariablen `KNOBCORE_PATH` bzw. die der App (`SOKNOB_PATH`, siehe Katalog) auf die Arbeitskopien;
+dann wird von dort nichts geladen.
 
 Aufbau: `firmware/main/main.c` übergibt `knob_start()` statt eines App-Moduls den Umschalter
 `ui_apps_module()` aus KnobCore. Er legt jede App in einen eigenen Behälter, zeigt die App-Auswahl und die
 App „Einstellungen“ und gibt Takt und Eingaben an die App vorn weiter. Eine App meldet dafür im Modul
 (`ui_module.h`) Symbol, Farbe, ihre Einstellungen und `show()`.
 
-Noch offen: Die englischen Texte von SoKnob fehlen im Gerätebau von GitHub (Sprachdateien liegen
-außerhalb der Komponente), Updates über WLAN sind aus (noch keine Releases).
+Noch offen: Updates über WLAN sind aus (noch keine Releases), Apps lassen sich am Gerät noch nicht
+ausblenden.
 
 ## Lizenz
 

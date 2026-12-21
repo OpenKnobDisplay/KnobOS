@@ -10,22 +10,24 @@ dependencies:
     git: https://github.com/timo-g/KnobCore.git
     path: boards/waveshare_esp32p4_knob
     version: main
-  # App SoKnob (nur von GitHub, wenn SOKNOB_PATH nicht gesetzt ist; siehe CMakeLists.txt)
+  # Apps: je App ihre Komponenten mit der Bedingung KNOBOS_APP_<ID> == 1 (gewählt in apps.txt und keine
+  # lokale Arbeitskopie; gesetzt in cmake/apps.cmake). Neue App: hier und im Katalog dort eintragen.
+  # App SoKnob
   timo-g/soknob_app:
     git: https://github.com/timo-g/SoKnob.git
     path: firmware/components/soknob_app
     version: main
     rules:
-      - if: "$KNOBOS_SOKNOB_GIT == 1"
+      - if: "$KNOBOS_APP_SOKNOB == 1"
   timo-g/soknob_ui:
     git: https://github.com/timo-g/SoKnob.git
     path: firmware/components/soknob_ui
     version: main
     rules:
-      - if: "$KNOBOS_SOKNOB_GIT == 1"
+      - if: "$KNOBOS_APP_SOKNOB == 1"
   timo-g/soknob_sonos:
     git: https://github.com/timo-g/SoKnob.git
     path: firmware/components/soknob_sonos
     version: main
     rules:
-      - if: "$KNOBOS_SOKNOB_GIT == 1"
+      - if: "$KNOBOS_APP_SOKNOB == 1"

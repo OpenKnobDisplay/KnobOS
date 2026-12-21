@@ -11,6 +11,9 @@ All notable changes to KnobOS are listed here. The format follows
 - First firmware and PC simulator: app picker (ring scrolls, tap opens), the Settings app (device settings
   plus a page per app) and SoKnob as the first app. Side button: app → picker → watch face → picker.
 - CI: builds simulator and firmware from GitHub on every change and weekly.
+- App list: `firmware/apps.txt` picks the apps built into the firmware (or `KNOBOS_APPS`); known apps
+  are listed in `firmware/cmake/apps.cmake`. Apps not picked are neither fetched nor built.
+- Updates identify themselves as KnobOS instead of SoKnob.
 
 ### Fixed
 - Builds from GitHub now include the English SoKnob texts and the fix for the freeze with a rotated screen.

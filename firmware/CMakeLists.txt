@@ -4,8 +4,8 @@
 #   idf.py -C firmware build
 #   idf.py -C firmware -p /dev/cu.usbmodem… -b 921600 flash
 #
-# KnobCore (Board und Kern) und die Apps (SoKnob) kommen über den Komponenten-Manager von GitHub
-# (main/idf_component.yml, Stand in dependencies.lock). sim/ ist das PC-Projekt (Simulator).
+# KnobCore (Board und Kern) und die Apps kommen über den Komponenten-Manager von GitHub
+# (main/idf_component.yml, Stand in dependencies.lock). Welche Apps: apps.txt. sim/ ist das PC-Projekt.
 #
 # Lokal an den Bausteinen entwickeln: Umgebungsvariablen auf die Arbeitskopien setzen; dann wird nichts
 # von dort geladen.
@@ -28,17 +28,12 @@ if(DEFINED ENV{KNOBCORE_PATH})
        "$ENV{KNOBCORE_PATH}/components/esp-extconn")
   message(STATUS "KnobCore lokal: $ENV{KNOBCORE_PATH}")
 endif()
-# SoKnob: der Komponenten-Manager lädt es nur, wenn keine Arbeitskopie angegeben ist (Bedingung in
-# main/idf_component.yml; er läuft als Unterprozess und sieht diese Variable)
-if(DEFINED ENV{SOKNOB_PATH})
-  set(_sok "$ENV{SOKNOB_PATH}/firmware/components")
-  list(APPEND EXTRA_COMPONENT_DIRS "${_sok}/soknob_ui" "${_sok}/soknob_sonos" "${_sok}/soknob_app")
-  set(ENV{KNOBOS_SOKNOB_GIT} 0)
-  message(STATUS "SoKnob lokal: $ENV{SOKNOB_PATH}")
-else()
-  set(ENV{KNOBOS_SOKNOB_GIT} 1)
-endif()
-# Übersetzungen: KnobCore sammelt die Ordner lang/ aller Komponenten von selbst ein (z. B. soknob_ui/lang)
+# Apps: Auswahl in apps.txt, Katalog in cmake/apps.cmake. Für jede gewählte App lädt der Komponenten-
+# Manager ihre Komponenten (Bedingungen in main/idf_component.yml; er läuft als Unterprozess und sieht
+# die dafür gesetzten Umgebungsvariablen), außer eine lokale Arbeitskopie ist angegeben (z. B. SOKNOB_PATH).
+# Übersetzungen: KnobCore sammelt die Ordner lang/ aller Komponenten von selbst ein.
+include("${CMAKE_CURRENT_LIST_DIR}/cmake/apps.cmake")
+knobos_apps_device("${CMAKE_BINARY_DIR}/knobos_apps.c")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(knobos)
