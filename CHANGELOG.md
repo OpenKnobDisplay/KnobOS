@@ -8,7 +8,7 @@ All notable changes to KnobOS are listed here. The format follows
 
 ### Added
 - Repository set up (README, license, changelog).
-- First firmware and PC simulator: app picker (ring scrolls, tap opens), the Settings app (device settings
+- First firmware and PC simulator: app picker (carousel with glass icons: turn or swipe, tap opens), the Settings app (device settings
   plus a page per app) and SoKnob as the first app. Side button: app → picker → watch face → picker.
 - CI: builds simulator and firmware from GitHub on every change and weekly.
 - App list: `firmware/apps.txt` picks the apps built into the firmware (or `KNOBOS_APPS`); known apps

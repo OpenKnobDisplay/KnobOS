@@ -28,7 +28,7 @@ Kopien).
 
 | Wo | Gehäusetaste kurz | Ring | Tippen | Wischen nach rechts |
 |---|---|---|---|---|
-| App-Auswahl | Uhr (Standby) | wählt reihum | auf ein Symbol: öffnet es; in die Mitte: öffnet die gewählte App | – |
+| App-Auswahl | Uhr (Standby) | blättert reihum | auf ein Symbol: öffnet es | blättert (auch nach links) |
 | in einer App | zurück zur App-Auswahl | wie in der App | wie in der App | wie in der App |
 | Einstellungen | zurück zur App-Auswahl | blättert | Eintrag bearbeiten, App-Seite öffnen | zurück zur Übersicht |
 | Uhr / Display aus | App-Auswahl | weckt | weckt | – |
@@ -38,8 +38,8 @@ schickt in den Standby.
 
 ## Apps wählen
 
-Welche Apps in die Firmware kommen, steht in `firmware/apps.txt`, eine je Zeile, in der Reihenfolge des
-Rings:
+Welche Apps in die Firmware kommen, steht in `firmware/apps.txt`, eine je Zeile, in der Reihenfolge der
+App-Auswahl:
 
 ```text
 soknob

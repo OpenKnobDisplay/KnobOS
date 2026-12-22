@@ -1,4 +1,4 @@
-# Apps in dieser Firmware, eine je Zeile, in der Reihenfolge des Rings (die erste steht auf 12 Uhr).
+# Apps in dieser Firmware, eine je Zeile, in der Reihenfolge der App-Auswahl.
 # Bekannte Apps stehen im Katalog in cmake/apps.cmake. Ohne Änderung dieser Datei geht es auch per
 #   KNOBOS_APPS=soknob,homeknob idf.py build      bzw. cmake … -DKNOBOS_APPS="soknob;homeknob"
 soknob
