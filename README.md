@@ -3,14 +3,23 @@
 Freie Firmware für den **Waveshare ESP32-P4-Knob-Touch-AMOLED-1.75** (rundes 466×466-AMOLED, Drehring,
 Touch, Akku) mit **mehreren Apps** – bedient wie eine Smartwatch:
 
-- **Gehäusetaste** öffnet die App-Auswahl: alle Apps gleichmäßig im Kreis, der Drehring oder der Finger
-  am Rand wählt, Tippen auf ein Symbol öffnet es.
+- **Gehäusetaste** öffnet die App-Auswahl: die gewählte App groß in der Mitte, Drehring oder
+  Wischen blättert, Tippen auf ein Symbol öffnet es.
 - **Einstellungen** sind eine eigene App (Display, Standby, WLAN, Updates, Sprache und die Einstellungen
   jeder App).
 - **Standby** zeigt die Uhr; die erste Berührung weckt.
 
 > **Status: in Arbeit.** Apps: [SoKnob](https://github.com/OpenKnobDisplay/SoKnob) (Sonos) und
 > [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) (Smarthome über ioBroker).
+
+## Installieren
+
+Im Browser (Chrome oder Edge am Computer, Gerät per USB-C): **[Web-Flasher](https://openknobdisplay.github.io/KnobOS/)**
+(ab Version 0.1.0).
+Danach führt das Gerät durch die WLAN-Einrichtung. Spätere Versionen kommen über WLAN (Einstellungen → Update).
+Wer von SoKnob oder HomeKnob wechselt und beim Installieren nicht löscht, behält WLAN, Einstellungen und Anmeldungen.
+
+Alle Dateien liegen auch bei den [Releases](https://github.com/OpenKnobDisplay/KnobOS/releases).
 
 ## Bausteine
 
@@ -86,8 +95,13 @@ Aufbau: `firmware/main/main.c` übergibt `knob_start()` statt eines App-Moduls d
 App „Einstellungen“ und gibt Takt und Eingaben an die App vorn weiter. Eine App meldet dafür im Modul
 (`ui_module.h`) Symbol, Farbe, ihre Einstellungen und `show()`.
 
-Noch offen: Updates über WLAN sind aus (noch keine Releases), Apps lassen sich am Gerät noch nicht
-ausblenden.
+Noch offen: Apps lassen sich am Gerät noch nicht ausblenden.
+
+## Release
+
+`firmware/version.txt` und die Überschrift in `CHANGELOG.md` setzen, `idf.py update-dependencies`, committen, Probelauf mit
+`bash firmware/tools/release.sh` (`serve` startet dazu den Web-Flasher lokal). Der Tag `vX.Y.Z` baut auf GitHub Release
+und Web-Flasher (`.github/workflows/release.yml`).
 
 ## Lizenz
 

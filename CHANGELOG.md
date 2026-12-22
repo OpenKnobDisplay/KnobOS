@@ -6,18 +6,22 @@ All notable changes to KnobOS are listed here. The format follows
 
 ## [Unreleased]
 
-### Added
-- Repository set up (README, license, changelog).
-- First firmware and PC simulator: app picker (carousel with glass icons: turn or swipe, tap opens), the Settings app (device settings
-  plus a page per app) and SoKnob as the first app. Side button: app → picker → watch face → picker.
-- CI: builds simulator and firmware from GitHub on every change and weekly.
-- App list: `firmware/apps.txt` picks the apps built into the firmware (or `KNOBOS_APPS`); known apps
-  are listed in `firmware/cmake/apps.cmake`. Apps not picked are neither fetched nor built.
-- Updates identify themselves as KnobOS instead of SoKnob.
-- HomeKnob as the second app (smart home via the ioBroker adapter `homeknob`), with its page in Settings.
+## [0.1.0] – 2026-12-22
 
-### Fixed
-- Builds from GitHub now include the English SoKnob texts and the fix for the freeze with a rotated screen.
-- Side-button menu: KnobOS icon instead of initials, hint line no longer cut off.
-- Turning the ring brightens a dimmed display in the app picker and Settings too.
-- Turning the ring also wakes the device from the watch face when the app picker or Settings was open.
+First release: several apps on one device. Install it from the browser with the [web
+flasher](https://openknobdisplay.github.io/KnobOS/).
+
+### Added
+- Two apps: [SoKnob](https://github.com/OpenKnobDisplay/SoKnob) (remote control for Sonos speakers) and
+  [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) (smart home via the ioBroker adapter `homeknob`).
+- App picker: a carousel with glass icons. Turn or swipe to move, tap to open. The side button leads from an app to
+  the picker, from there to the watch face and back.
+- Settings app: device settings (display, standby, Wi-Fi, language, updates) plus a page per app.
+- Updates over Wi-Fi (Settings → Update).
+- Switching from the separate SoKnob or HomeKnob firmware without erasing keeps Wi-Fi, settings and sign-ins.
+- App list for your own builds: `firmware/apps.txt` picks the apps built into the firmware (or `KNOBOS_APPS`); known
+  apps are listed in `firmware/cmake/apps.cmake`. Apps not picked are neither fetched nor built.
+- PC simulator with the same apps.
+
+[Unreleased]: https://github.com/OpenKnobDisplay/KnobOS/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/OpenKnobDisplay/KnobOS/releases/tag/v0.1.0
