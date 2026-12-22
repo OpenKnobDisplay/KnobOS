@@ -3,7 +3,7 @@
 #   cmake -S firmware/sim -B firmware/sim/build -G Ninja && cmake --build firmware/sim/build
 #   firmware/sim/build/knobos_sim
 #
-# Lokal an den Bausteinen: KNOBCORE_PATH und SOKNOB_PATH auf die Arbeitskopien setzen.
+# Lokal an den Bausteinen: KNOBCORE_PATH, SOKNOB_PATH und HOMEKNOB_PATH auf die Arbeitskopien setzen.
 # Andere Auswahl als apps.txt: -DKNOBOS_APPS="soknob" oder KNOBOS_APPS=soknob in der Umgebung.
 
 cmake_minimum_required(VERSION 3.16)

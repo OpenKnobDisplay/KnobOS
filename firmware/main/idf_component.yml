@@ -31,3 +31,22 @@ dependencies:
     version: main
     rules:
       - if: "$KNOBOS_APP_SOKNOB == 1"
+  # App HomeKnob
+  timo-g/homeknob_app:
+    git: https://github.com/OpenKnobDisplay/HomeKnob.git
+    path: firmware/components/homeknob_app
+    version: main
+    rules:
+      - if: "$KNOBOS_APP_HOMEKNOB == 1"
+  timo-g/homeknob_ui:
+    git: https://github.com/OpenKnobDisplay/HomeKnob.git
+    path: firmware/components/homeknob_ui
+    version: main
+    rules:
+      - if: "$KNOBOS_APP_HOMEKNOB == 1"
+  timo-g/homeknob_link:
+    git: https://github.com/OpenKnobDisplay/HomeKnob.git
+    path: firmware/components/homeknob_link
+    version: main
+    rules:
+      - if: "$KNOBOS_APP_HOMEKNOB == 1"

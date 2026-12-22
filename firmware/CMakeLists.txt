@@ -9,7 +9,7 @@
 #
 # Lokal an den Bausteinen entwickeln: Umgebungsvariablen auf die Arbeitskopien setzen; dann wird nichts
 # von dort geladen.
-#   KNOBCORE_PATH=~/…/KnobCore   SOKNOB_PATH=~/…/SoKnob
+#   KNOBCORE_PATH=~/…/KnobCore   SOKNOB_PATH=~/…/SoKnob   HOMEKNOB_PATH=~/…/HomeKnob
 
 cmake_minimum_required(VERSION 3.16)
 

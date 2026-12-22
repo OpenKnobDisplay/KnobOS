@@ -9,8 +9,8 @@ Touch, Akku) mit **mehreren Apps** – bedient wie eine Smartwatch:
   jeder App).
 - **Standby** zeigt die Uhr; die erste Berührung weckt.
 
-> **Status: in Arbeit.** Erste App: [SoKnob](https://github.com/OpenKnobDisplay/SoKnob) (Sonos). Geplant:
-> [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) (Smarthome per MQTT).
+> **Status: in Arbeit.** Apps: [SoKnob](https://github.com/OpenKnobDisplay/SoKnob) (Sonos) und
+> [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) (Smarthome über ioBroker).
 
 ## Bausteine
 
@@ -18,7 +18,7 @@ Touch, Akku) mit **mehreren Apps** – bedient wie eine Smartwatch:
 |---|---|
 | [KnobCore](https://github.com/OpenKnobDisplay/KnobCore) | Kern: Board, Display, Touch, Ring, Akku, WLAN, OTA, Rahmen der Oberfläche, App-Auswahl |
 | [SoKnob](https://github.com/OpenKnobDisplay/SoKnob) | Sonos-App, läuft auch allein |
-| [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) | Smarthome-App, läuft auch allein (geplant) |
+| [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) | Smarthome-App, läuft auch allein; braucht den Adapter [ioBroker.homeknob](https://github.com/OpenKnobDisplay/ioBroker.homeknob) |
 | KnobOS (dieses Repo) | steckt die Apps zu einer Firmware zusammen |
 
 Abhängigkeiten kommen beim Bauen über den Komponenten-Manager von ESP-IDF direkt von GitHub (keine lokalen
@@ -31,7 +31,7 @@ Kopien).
 | App-Auswahl | Uhr (Standby) | wählt reihum | auf ein Symbol: öffnet es; in die Mitte: öffnet die gewählte App | – |
 | in einer App | zurück zur App-Auswahl | wie in der App | wie in der App | wie in der App |
 | Einstellungen | zurück zur App-Auswahl | blättert | Eintrag bearbeiten, App-Seite öffnen | zurück zur Übersicht |
-| Uhr / Display aus | App-Auswahl | – | weckt | – |
+| Uhr / Display aus | App-Auswahl | weckt | weckt | – |
 
 Gehäusetaste halten öffnet überall das Menü Ausschalten/Neu starten. Langes Halten auf dem Display
 schickt in den Standby.
@@ -47,7 +47,7 @@ homeknob
 ```
 
 Nicht gewählte Apps werden weder geladen noch gebaut, kosten also weder Flash noch RAM. Ohne die Datei zu
-ändern: `KNOBOS_APPS=soknob idf.py -C firmware build` (Umgebungsvariable) oder
+ändern: `KNOBOS_APPS=homeknob idf.py -C firmware build` (Umgebungsvariable) oder
 `-DKNOBOS_APPS="soknob;homeknob"` beim Konfigurieren. Unbekannte Namen brechen den Bau mit einer Liste der
 bekannten Apps ab.
 
@@ -56,6 +56,8 @@ Bekannte Apps stehen im Katalog `firmware/cmake/apps.cmake`, dazu ihre Komponent
 
 - auf dem Gerät eine Funktion `const knob_app_t *f(void)` (Name, Modul, Start, WLAN-Haken; bei SoKnob
   `sok_knob_app()` aus `sok_start.h`),
+- Funktionsnamen mit eigenem Vorsatz (`sok_…`, `hk_…`): Alle Apps landen in einem Programm, gleiche Namen
+  brechen den Bau ab,
 - im Simulator eine CMake-Datei, ihr Modul und optional `void hooks(knob_sim_app_t *)` (Optionen, Start),
 - ihre Übersetzungen im Ordner `lang/` einer Komponente (KnobCore findet sie von selbst).
 
@@ -72,11 +74,11 @@ idf.py -C firmware -p /dev/cu.usbmodem… -b 921600 flash
 
 # PC-Simulator (SDL2, LVGL lädt CMake selbst)
 cmake -S firmware/sim -B firmware/sim/build -G Ninja && cmake --build firmware/sim/build
-firmware/sim/build/knobos_sim            # Optionen von SoKnob: --demo, --room, --write …
+firmware/sim/build/knobos_sim            # Optionen: --help; ohne Netz: --demo --hk-demo
 ```
 
 KnobCore und die Apps kommen beim Bauen von GitHub. Wer an ihnen selbst arbeitet, setzt die
-Umgebungsvariablen `KNOBCORE_PATH` bzw. die der App (`SOKNOB_PATH`, siehe Katalog) auf die Arbeitskopien;
+Umgebungsvariablen `KNOBCORE_PATH` bzw. die der App (`SOKNOB_PATH`, `HOMEKNOB_PATH`, siehe Katalog) auf die Arbeitskopien;
 dann wird von dort nichts geladen.
 
 Aufbau: `firmware/main/main.c` übergibt `knob_start()` statt eines App-Moduls den Umschalter

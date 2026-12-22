@@ -47,6 +47,19 @@ knobos_app(soknob
   MODULE sok_module
   SIM_HOOKS sok_sim_hooks)
 
+knobos_app(homeknob
+  GIT https://github.com/OpenKnobDisplay/HomeKnob.git
+  PATH_ENV HOMEKNOB_PATH
+  COMPONENTS firmware/components/homeknob_ui firmware/components/homeknob_link firmware/components/homeknob_app
+  REQUIRES homeknob_app
+  HEADERS hk_start.h
+  DEVICE hk_knob_app
+  SIM_CMAKE firmware/sim/homeknob.cmake
+  SIM_LIBS homeknob_sim_app homeknob_ui
+  SIM_HEADERS hk_app.h hk_sim.h
+  MODULE hk_module
+  SIM_HOOKS hk_sim_hooks)
+
 # ------------------------------------------------------------------ Auswahl
 get_property(KNOBOS_CATALOG GLOBAL PROPERTY KNOBOS_CATALOG)
 set(_knobos_apps_txt "${CMAKE_CURRENT_LIST_DIR}/../apps.txt")
