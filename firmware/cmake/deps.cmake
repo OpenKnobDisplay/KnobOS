@@ -6,7 +6,8 @@
 include_guard(GLOBAL)
 
 include(FetchContent)
-set(KNOBCORE_GIT_TAG "main" CACHE STRING "Stand von KnobCore (Zweig oder Tag)")
+# Fester Stand von KnobCore; immer derselbe wie in main/idf_component.yml
+set(KNOBCORE_GIT_TAG "v0.1.0")
 if(DEFINED ENV{KNOBCORE_PATH} AND NOT FETCHCONTENT_SOURCE_DIR_KNOBCORE)
   set(FETCHCONTENT_SOURCE_DIR_KNOBCORE "$ENV{KNOBCORE_PATH}")
 endif()

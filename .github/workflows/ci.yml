@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # Prüft, ob KnobOS mit den aktuellen Bausteinen von GitHub baut (keine lokalen Kopien):
-#   - Simulator (LVGL + SDL2): KnobCore und SoKnob kommen per FetchContent von main
+#   - Simulator (LVGL + SDL2): per FetchContent KnobCore in fester Version, die Apps von main
 #   - Firmware für den ESP32-P4 (ESP-IDF im Docker-Container von Espressif): Stände aus dependencies.lock
 # Start: bei Push auf main und bei Pull Requests, wenn sich firmware/ (außer *.md) oder diese Datei ändert;
-# einmal wöchentlich, damit Änderungen in KnobCore oder SoKnob auffallen, die KnobOS brechen; von Hand
+# einmal wöchentlich, damit Änderungen in den Apps auffallen, die KnobOS brechen; von Hand
 # mit `gh workflow run ci.yml`. Pull Requests von Erstbeitragenden laufen erst nach Freigabe.
 name: CI
 

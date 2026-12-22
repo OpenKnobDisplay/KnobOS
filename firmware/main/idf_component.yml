@@ -9,7 +9,7 @@ dependencies:
   timo-g/waveshare_esp32p4_knob:
     git: https://github.com/OpenKnobDisplay/KnobCore.git
     path: boards/waveshare_esp32p4_knob
-    version: main
+    version: v0.1.0
   # Apps: je App ihre Komponenten mit der Bedingung KNOBOS_APP_<ID> == 1 (gewählt in apps.txt und keine
   # lokale Arbeitskopie; gesetzt in cmake/apps.cmake). Neue App: hier und im Katalog dort eintragen.
   # App SoKnob
