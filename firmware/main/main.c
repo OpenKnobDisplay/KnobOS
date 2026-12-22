@@ -48,7 +48,7 @@ void app_main(void)
 {
     /* Kennung für Updates: KnobOS selbst (die Apps setzen ihre eigene für ihre Anfragen) */
     static char ua[96];
-    snprintf(ua, sizeof ua, "KnobOS/%s (+https://github.com/timo-g/KnobOS)", esp_app_get_description()->version);
+    snprintf(ua, sizeof ua, "KnobOS/%s (+https://github.com/OpenKnobDisplay/KnobOS)", esp_app_get_description()->version);
     sk_ota_set_user_agent(ua);
 
     static const ui_module_t *mods[UI_APPS_MAX];

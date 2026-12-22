@@ -11,7 +11,7 @@ if(DEFINED ENV{KNOBCORE_PATH} AND NOT FETCHCONTENT_SOURCE_DIR_KNOBCORE)
   set(FETCHCONTENT_SOURCE_DIR_KNOBCORE "$ENV{KNOBCORE_PATH}")
 endif()
 FetchContent_Declare(knobcore
-  GIT_REPOSITORY https://github.com/timo-g/KnobCore.git
+  GIT_REPOSITORY https://github.com/OpenKnobDisplay/KnobCore.git
   GIT_TAG ${KNOBCORE_GIT_TAG}
   GIT_SHALLOW TRUE
   SOURCE_SUBDIR knobcore)

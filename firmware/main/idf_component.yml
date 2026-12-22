@@ -7,26 +7,26 @@ dependencies:
     public: true
   # KnobCore: Board (Display, Touch, Drehring, WLAN, Update …) samt Kern und App-Auswahl (ui_apps.h)
   timo-g/waveshare_esp32p4_knob:
-    git: https://github.com/timo-g/KnobCore.git
+    git: https://github.com/OpenKnobDisplay/KnobCore.git
     path: boards/waveshare_esp32p4_knob
     version: main
   # Apps: je App ihre Komponenten mit der Bedingung KNOBOS_APP_<ID> == 1 (gewählt in apps.txt und keine
   # lokale Arbeitskopie; gesetzt in cmake/apps.cmake). Neue App: hier und im Katalog dort eintragen.
   # App SoKnob
   timo-g/soknob_app:
-    git: https://github.com/timo-g/SoKnob.git
+    git: https://github.com/OpenKnobDisplay/SoKnob.git
     path: firmware/components/soknob_app
     version: main
     rules:
       - if: "$KNOBOS_APP_SOKNOB == 1"
   timo-g/soknob_ui:
-    git: https://github.com/timo-g/SoKnob.git
+    git: https://github.com/OpenKnobDisplay/SoKnob.git
     path: firmware/components/soknob_ui
     version: main
     rules:
       - if: "$KNOBOS_APP_SOKNOB == 1"
   timo-g/soknob_sonos:
-    git: https://github.com/timo-g/SoKnob.git
+    git: https://github.com/OpenKnobDisplay/SoKnob.git
     path: firmware/components/soknob_sonos
     version: main
     rules:

@@ -35,7 +35,7 @@ endfunction()
 #   SIM_CMAKE/SIM_LIBS    Simulator: CMake-Datei der App und ihre Bibliotheken
 #   SIM_HEADERS/MODULE/SIM_HOOKS  Simulator: Header, Modul und Haken (Optionen, Start)
 knobos_app(soknob
-  GIT https://github.com/timo-g/SoKnob.git
+  GIT https://github.com/OpenKnobDisplay/SoKnob.git
   PATH_ENV SOKNOB_PATH
   COMPONENTS firmware/components/soknob_ui firmware/components/soknob_sonos firmware/components/soknob_app
   REQUIRES soknob_app
