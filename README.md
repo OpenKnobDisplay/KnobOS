@@ -9,7 +9,7 @@ Touch, Akku) mit **mehreren Apps** – bedient wie eine Smartwatch:
   jeder App).
 - **Standby** zeigt die Uhr; die erste Berührung weckt.
 
-> **Status: in Arbeit.** Apps: [SoKnob](https://github.com/OpenKnobDisplay/SoKnob) (Sonos) und
+> **Status: frühe Version (0.1.0).** Fehler und Wünsche bitte als Issue melden. Apps: [SoKnob](https://github.com/OpenKnobDisplay/SoKnob) (Sonos) und
 > [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) (Smarthome über ioBroker).
 
 ## Installieren
