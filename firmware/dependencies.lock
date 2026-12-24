@@ -24,7 +24,7 @@ dependencies:
       type: service
     version: 0.5.3
   espressif/esp-extconn:
-    component_hash: 983cbc6a2e1ee3221fdb12c41c0763115daaac0176e8dee5cdbeb1ee7ba10f78
+    component_hash: fca1c313a9278bfa5ee36eafc0fdf43f3123682a3593e51e202d55461093a346
     dependencies:
     - name: idf
       version: '>=5.3.0'
@@ -32,7 +32,7 @@ dependencies:
       git: https://github.com/OpenKnobDisplay/KnobCore.git
       path: components/esp-extconn
       type: git
-    version: 32b53c75bd91bf462dde576704f5db3ebe393aae
+    version: e29e6972428543fe03d8fdaf53fd04b0acf937cb
   espressif/esp_board_manager:
     component_hash: 4647f2848678afa1dcecfe9eda3375862bc543e5649f2e8d267a92549243e842
     dependencies:
@@ -421,25 +421,25 @@ dependencies:
       git: https://github.com/OpenKnobDisplay/HomeKnob.git
       path: firmware/components/homeknob_app
       type: git
-    version: 4870ed4ac8c2140fe3fb13381926cd51de036492
+    version: 1574e32972a9f0892950d7fb5e69dc0bcc923f3a
   timo-g/homeknob_link:
-    component_hash: c48d5ed3587321a7fcd7b74a0fd2c886368ba1d5dedccecf7f33ec38dedffe31
+    component_hash: a2545f4ecca1816b94d36850ad0077b17d5a681deab454a720f169a00f65406f
     dependencies: []
     source:
       git: https://github.com/OpenKnobDisplay/HomeKnob.git
       path: firmware/components/homeknob_link
       type: git
-    version: 4870ed4ac8c2140fe3fb13381926cd51de036492
+    version: 1574e32972a9f0892950d7fb5e69dc0bcc923f3a
   timo-g/homeknob_ui:
-    component_hash: 4aa0f8c62aa5fb2db3c2dfab7dced21fb1127168462816d5466c3473f8e0cf04
+    component_hash: 938dd19f570c34ea6b2fc06562f6450890d746824255aff3c9ddf8a8bc853f5d
     dependencies: []
     source:
       git: https://github.com/OpenKnobDisplay/HomeKnob.git
       path: firmware/components/homeknob_ui
       type: git
-    version: 4870ed4ac8c2140fe3fb13381926cd51de036492
+    version: 1574e32972a9f0892950d7fb5e69dc0bcc923f3a
   timo-g/knobcore:
-    component_hash: bc5150a2518c9d6edf650611f8f677a57896b452178724616717a9319b2a6e7c
+    component_hash: accc7c6f54096117a1a88b97b37332e1b0a2af23e06eca6f3fe07c4efb865dda
     dependencies:
     - name: idf
       version: '>=6.1'
@@ -450,7 +450,7 @@ dependencies:
       git: https://github.com/OpenKnobDisplay/KnobCore.git
       path: knobcore
       type: git
-    version: 32b53c75bd91bf462dde576704f5db3ebe393aae
+    version: e29e6972428543fe03d8fdaf53fd04b0acf937cb
   timo-g/soknob_app:
     component_hash: 910e635a885f40f18a443c367d04470f75b81156c88afbfb568ec449807b5115
     dependencies: []
@@ -458,25 +458,25 @@ dependencies:
       git: https://github.com/OpenKnobDisplay/SoKnob.git
       path: firmware/components/soknob_app
       type: git
-    version: 77a2391d498b09c1ba2f15855321a8e1a7504c3b
+    version: 2f5514f4a7d9958feed58be21912f1169c935e2e
   timo-g/soknob_sonos:
-    component_hash: 628a82bca24784837e9cee2d58981915b105927d1a80db1a1a6828d8c268d088
+    component_hash: 3c75d0a5575dfb071b62e9f5ecaab84999cafe85de84af9c8ff43f891e9a2eba
     dependencies: []
     source:
       git: https://github.com/OpenKnobDisplay/SoKnob.git
       path: firmware/components/soknob_sonos
       type: git
-    version: 77a2391d498b09c1ba2f15855321a8e1a7504c3b
+    version: 2f5514f4a7d9958feed58be21912f1169c935e2e
   timo-g/soknob_ui:
-    component_hash: 63169339710be8d9f9bd4d03896cb4dbf5cc5572f259c3977f17092930d525fd
+    component_hash: 34c693ab049118693a6edc5f39ae94394166e32093ce88ce5cacfdee906c9619
     dependencies: []
     source:
       git: https://github.com/OpenKnobDisplay/SoKnob.git
       path: firmware/components/soknob_ui
       type: git
-    version: 77a2391d498b09c1ba2f15855321a8e1a7504c3b
+    version: 2f5514f4a7d9958feed58be21912f1169c935e2e
   timo-g/waveshare_esp32p4_knob:
-    component_hash: 140cbb6275db8ab333b8f1df5ada96b1dfba33af76000bfaabb35b30711f079b
+    component_hash: b9d696424f0c7f787e6e5cb49ed4fe1d6a8df281ae3edb03400f02b7329c608f
     dependencies:
     - name: idf
       version: '>=6.1'
@@ -501,16 +501,16 @@ dependencies:
     - git: https://github.com/OpenKnobDisplay/KnobCore.git
       name: espressif/esp-extconn
       path: components/esp-extconn
-      version: v0.1.0
+      version: v0.2.0
     - git: https://github.com/OpenKnobDisplay/KnobCore.git
       name: timo-g/knobcore
       path: knobcore
-      version: v0.1.0
+      version: v0.2.0
     source:
       git: https://github.com/OpenKnobDisplay/KnobCore.git
       path: boards/waveshare_esp32p4_knob
       type: git
-    version: 32b53c75bd91bf462dde576704f5db3ebe393aae
+    version: e29e6972428543fe03d8fdaf53fd04b0acf937cb
   waveshare/esp_lcd_touch_cst9217:
     component_hash: f755f8e3ae61df23413256a6a447e367a4b844538229c183ff0e89dbbdc15319
     dependencies:
@@ -546,6 +546,6 @@ direct_dependencies:
 - timo-g/soknob_sonos
 - timo-g/soknob_ui
 - timo-g/waveshare_esp32p4_knob
-manifest_hash: b307b26b52a83b5cd364bc4ee98834367cd63e20214f83acb9f427dcf350da42
+manifest_hash: bd5e14734fafc423a198fd8b67cb1b75e5cb55c5f9087348f73ac61293340de1
 target: esp32p4
 version: 3.0.0

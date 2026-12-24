@@ -6,6 +6,20 @@ All notable changes to KnobOS are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Setting "Dark at night (battery)": no standby clock between the chosen hours (default 11 pm to 6 am).
+- SoKnob: mute on the device by tapping the volume display.
+
+### Changed
+- KnobCore 0.2.0: on battery the knob goes to standby after 30 seconds, turns the radio off 5 seconds later, also while
+  music plays, and lets the processor sleep while the clock stays on. Automatic power-off is counted in hours (default 12).
+- Both apps respond at once after waking, reconnect faster and send what you set as soon as the network is back.
+- Calmer waking from the standby clock, better readable text on tinted glass.
+
+### Fixed
+- A new accent colour is used everywhere at once.
+- HomeKnob: dimmers that report their level quickly no longer shift the value you are setting.
+
 ## [0.1.0] – 2026-12-22
 
 First release: several apps on one device. Install it from the browser with the [web
