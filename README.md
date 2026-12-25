@@ -37,7 +37,7 @@ Kopien).
 
 | Wo | Gehäusetaste kurz | zweimal kurz | Ring | Tippen | Wischen nach rechts |
 |---|---|---|---|---|---|
-| App-Auswahl | Uhr (Standby) | – | blättert reihum | auf ein Symbol: öffnet es | blättert (auch nach links) |
+| App-Auswahl | Uhr (Standby) | zuletzt genutzte App | blättert reihum | auf ein Symbol: öffnet es | blättert (auch nach links) |
 | in einer App | Uhr (Standby) | App-Auswahl | wie in der App | wie in der App | wie in der App |
 | Einstellungen | Uhr (Standby) | App-Auswahl | blättert | Eintrag bearbeiten, App-Seite öffnen | zurück zur Übersicht |
 | Uhr / Display aus | zuletzt genutzte App | App-Auswahl | weckt | weckt | – |

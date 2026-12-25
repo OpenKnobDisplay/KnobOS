@@ -12,7 +12,7 @@ All notable changes to KnobOS are listed here. The format follows
 
 ### Changed
 - Side button: one short press leads from an app to the clock and from the clock back to the app used last; two short
-  presses open the app picker.
+  presses open the app picker, and lead from there back to the app.
 - KnobCore 0.2.0: on battery the knob goes to standby after 30 seconds, turns the radio off 5 seconds later, also while
   music plays, and lets the processor sleep while the clock stays on. Automatic power-off is off by default.
 - Both apps respond at once after waking, reconnect faster and send what you set as soon as the network is back.
