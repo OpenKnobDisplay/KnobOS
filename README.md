@@ -3,7 +3,7 @@
 Freie Firmware für den **Waveshare ESP32-P4-Knob-Touch-AMOLED-1.75** (rundes 466×466-AMOLED, Drehring,
 Touch, Akku) mit **mehreren Apps** – bedient wie eine Smartwatch:
 
-- **Gehäusetaste** öffnet die App-Auswahl: die gewählte App groß in der Mitte, Drehring oder
+- **Gehäusetaste** wechselt zwischen Uhr und zuletzt genutzter App; zweimal kurz gedrückt öffnet sie die App-Auswahl: die gewählte App groß in der Mitte, Drehring oder
   Wischen blättert, Tippen auf ein Symbol öffnet es.
 - **Einstellungen** sind eine eigene App (Display, Standby, WLAN, Updates, Sprache und die Einstellungen
   jeder App).
@@ -35,12 +35,12 @@ Kopien).
 
 ## Bedienung
 
-| Wo | Gehäusetaste kurz | Ring | Tippen | Wischen nach rechts |
-|---|---|---|---|---|
-| App-Auswahl | Uhr (Standby) | blättert reihum | auf ein Symbol: öffnet es | blättert (auch nach links) |
-| in einer App | zurück zur App-Auswahl | wie in der App | wie in der App | wie in der App |
-| Einstellungen | zurück zur App-Auswahl | blättert | Eintrag bearbeiten, App-Seite öffnen | zurück zur Übersicht |
-| Uhr / Display aus | App-Auswahl | weckt | weckt | – |
+| Wo | Gehäusetaste kurz | zweimal kurz | Ring | Tippen | Wischen nach rechts |
+|---|---|---|---|---|---|
+| App-Auswahl | Uhr (Standby) | – | blättert reihum | auf ein Symbol: öffnet es | blättert (auch nach links) |
+| in einer App | Uhr (Standby) | App-Auswahl | wie in der App | wie in der App | wie in der App |
+| Einstellungen | Uhr (Standby) | App-Auswahl | blättert | Eintrag bearbeiten, App-Seite öffnen | zurück zur Übersicht |
+| Uhr / Display aus | zuletzt genutzte App | App-Auswahl | weckt | weckt | – |
 
 Gehäusetaste halten öffnet überall das Menü Ausschalten/Neu starten. Langes Halten auf dem Display
 schickt in den Standby.

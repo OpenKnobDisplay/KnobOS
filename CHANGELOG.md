@@ -11,8 +11,10 @@ All notable changes to KnobOS are listed here. The format follows
 - SoKnob: mute on the device by tapping the volume display.
 
 ### Changed
+- Side button: one short press leads from an app to the clock and from the clock back to the app used last; two short
+  presses open the app picker.
 - KnobCore 0.2.0: on battery the knob goes to standby after 30 seconds, turns the radio off 5 seconds later, also while
-  music plays, and lets the processor sleep while the clock stays on. Automatic power-off is counted in hours (default 12).
+  music plays, and lets the processor sleep while the clock stays on. Automatic power-off is off by default.
 - Both apps respond at once after waking, reconnect faster and send what you set as soon as the network is back.
 - Calmer waking from the standby clock, better readable text on tinted glass.
 
