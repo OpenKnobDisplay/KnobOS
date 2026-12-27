@@ -9,13 +9,19 @@ Touch, Akku) mit **mehreren Apps** – bedient wie eine Smartwatch:
   jeder App).
 - **Standby** zeigt die Uhr; die erste Berührung weckt.
 
-> **Status: frühe Version (0.1.0).** Fehler und Wünsche bitte als Issue melden. Apps: [SoKnob](https://github.com/OpenKnobDisplay/SoKnob) (Sonos) und
+| | | |
+|:-:|:-:|:-:|
+| <img src="docs/img/de/auswahl-soknob.webp" width="220" alt="SoKnob"> | <img src="docs/img/de/auswahl-homeknob.webp" width="220" alt="HomeKnob"> | <img src="docs/img/de/uhr.webp" width="220" alt="Uhr"> |
+| SoKnob | HomeKnob | Uhr |
+
+Bilder aus dem Simulator. **Anleitung:** [Deutsch und Englisch](docs/README.md) · **Guide in English:** [docs](docs/README.md)
+
+> **Status: frühe Version.** Fehler und Wünsche bitte als Issue melden. Apps: [SoKnob](https://github.com/OpenKnobDisplay/SoKnob) (Sonos) und
 > [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) (Smarthome über ioBroker).
 
 ## Installieren
 
-Im Browser (Chrome oder Edge am Computer, Gerät per USB-C): **[Web-Flasher](https://openknobdisplay.github.io/KnobOS/)**
-(ab Version 0.1.0).
+Im Browser (Chrome oder Edge am Computer, Gerät per USB-C): **[Web-Flasher](https://openknobdisplay.github.io/KnobOS/)**.
 Danach führt das Gerät durch die WLAN-Einrichtung. Spätere Versionen kommen über WLAN (Einstellungen → Update).
 Wer von SoKnob oder HomeKnob wechselt und beim Installieren nicht löscht, behält WLAN, Einstellungen und Anmeldungen.
 
@@ -84,6 +90,7 @@ idf.py -C firmware -p /dev/cu.usbmodem… -b 921600 flash
 # PC-Simulator (SDL2, LVGL lädt CMake selbst)
 cmake -S firmware/sim -B firmware/sim/build -G Ninja && cmake --build firmware/sim/build
 firmware/sim/build/knobos_sim            # Optionen: --help; ohne Netz: --demo --hk-demo
+bash firmware/tools/doc_shots.sh         # Bilder der Doku neu aufnehmen (docs/img)
 ```
 
 KnobCore und die Apps kommen beim Bauen von GitHub. Wer an ihnen selbst arbeitet, setzt die
