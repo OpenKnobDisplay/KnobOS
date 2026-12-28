@@ -6,6 +6,31 @@ All notable changes to KnobOS are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] – 2026-12-28
+
+### Added
+- Laying the palm on the display sends the knob to standby at once. A hand on the display no longer triggers taps or swipes
+  (setting "Palm: standby").
+- Settings, "Battery": a rough estimate of the remaining time and, on USB, of the time until full. It calibrates itself to the battery.
+- Setting "Tap to wake (battery)": when off, the touch chip sleeps too while the display is off. Lifting, turning and the button still wake the knob.
+- Start screen: a soft glow behind the dial grows with the progress.
+- App picker: turning the ring fast spins the carousel like a wheel of fortune; it always stops on the next app.
+
+### Changed
+- Contains SoKnob 0.5.0 and HomeKnob 0.4.0.
+- New app icons: fine glass lines on a glowing background.
+- On battery the display now goes completely off soon after the clock appeared ("Hide clock (battery)", 30 seconds by default).
+  A tap then shows the clock for 10 seconds, a second tap opens the app. Lifting, turning or the button leads straight to the app.
+- Faster start.
+
+### Removed
+- "Dark at night (battery)": no longer needed, the display goes off by itself.
+
+### Fixed
+- An error on the bus to the radio chip while waking up could restart the knob. It now carries on.
+- Waking up on battery: if the display does not start, the knob tries again instead of restarting at once.
+- Opening an app for the first time no longer stutters.
+
 ## [0.2.0] – 2026-12-25
 
 ### Added
@@ -51,6 +76,7 @@ flasher](https://openknobdisplay.github.io/KnobOS/).
   apps are listed in `firmware/cmake/apps.cmake`. Apps not picked are neither fetched nor built.
 - PC simulator with the same apps.
 
-[Unreleased]: https://github.com/OpenKnobDisplay/KnobOS/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/OpenKnobDisplay/KnobOS/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/OpenKnobDisplay/KnobOS/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/OpenKnobDisplay/KnobOS/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/OpenKnobDisplay/KnobOS/releases/tag/v0.1.0
